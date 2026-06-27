@@ -1,0 +1,12 @@
+{
+  "run": 7,
+  "done": [
+    "draft outline",
+    "verify sources",
+    "write section 1"
+  ],
+  "unfinished": [
+    "write section 2",
+    "final adversarial pass"
+  ]
+}
