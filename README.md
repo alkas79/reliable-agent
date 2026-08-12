@@ -19,6 +19,9 @@ Model calls are **stubbed**, so it runs offline with zero setup. The point isn't
 | 6 | **Survive rate limits overnight** — resume, don't fake-finish | `loop.py` — `RateLimited` / `schedule_resume` |
 | 7 | **Plan → execute model router** | `router.py` |
 | 8 | **Delegate like a team** — CEO → staff | `org.py` |
+| 9 | **Fail closed** — a missing verdict is a FAILED verdict, not an approval | `guards.py` — `evaluate()` |
+| 10 | **A prompt is not a gate** — enforce at the tool boundary, not in the system prompt | `guards.py` — `guarded_call()` |
+| 11 | **"Done" is a claim** — completion is a property of the world, so measure the world | `completion.py` — `is_done()` |
 
 ## Run it
 
@@ -35,6 +38,9 @@ I build autonomous AI systems and make 100-second videos on what keeps them reli
 runnable companion — read the code, watch the breakdown, steal the patterns.
 
 → **X: [@alkasbuilds](https://x.com/alkasbuilds)** · **[YouTube](https://youtube.com/@alkasbuilds)** · new pattern every week.
+
+**If one of these saved you an outage, star the repo** — it is the only signal I get that the
+patterns are landing, and it decides which ones I build out next.
 
 ## License
 
