@@ -7,6 +7,16 @@ falling over.
 Model calls are **stubbed**, so it runs offline with zero setup. The point isn't the model — it's the
 *harness* around it. Each file isolates one pattern you can read in a minute.
 
+## Start here
+
+**[EPISODES.md](EPISODES.md) — every episode mapped to the one thing you can run.** One file,
+one function, one command. Offline, no dependencies, no API key.
+
+```sh
+python demo.py          # loud failure + retry, adversarial verify, fail-closed guard, completion check
+python demo.py --night  # the 3am rate-limit / clean-resume trace
+```
+
 ## The patterns
 
 | # | Pattern | Where |
