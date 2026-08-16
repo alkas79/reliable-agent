@@ -9,9 +9,11 @@
 
 import sys
 
+from completion import NotDone, Task, is_done
+from guards import Blocked, guarded_call
+from memory import load_state
 from step import run_step, StepFailed
 from verify import verified_findings
-from memory import load_state
 
 
 # --- a fake model: returns canned output shaped by the call, so the real modules run unchanged ---
@@ -62,6 +64,25 @@ def run_demo():
     score_before, score_after = 0.71, 0.78
     verdict = "KEEP" if score_after > score_before else "REVERT (reject-arm)"
     log("loop", f"reject-arm: score {score_before} -> {score_after} -> {verdict}")
+
+    # Ep 11/14 - the guard refuses an action nobody evaluated, at the tool boundary.
+    class _Delete:
+        id = "delete:production-rows"
+    try:
+        guarded_call(_Delete(), {}, lambda a: "DELETED")     # empty verdict book
+    except Blocked as e:
+        log("guard", f"[!] BLOCKED: {e}")
+        log("guard", "    (the system prompt said 'never delete production data'. That is not a gate.)")
+
+    # Ep 12 - 'done' is a claim; completion is a property of the world.
+    task = Task(id="draft-2", goal=goal, artifact="section2.md")
+    log("done?", "agent transcript says: 'task complete.'")
+    try:
+        is_done(task, read_artifact=lambda _name: False)     # go and look: nothing is there
+    except NotDone as e:
+        log("done?", f"[!] NOT DONE: {e}")
+        log("done?", "    (the transcript is kept for humans and never consulted for control flow)")
+
     log("memory", f"would save run #{state['run'] + 1} - appended {goal!r}  (no real write in demo)")
     print("  done.\n")
 
