@@ -29,7 +29,8 @@ python demo.py --night  # the 3am rate-limit / clean-resume trace
 | 12 | "Task complete" is a claim, not a fact | `python demo.py` | [`completion.py`](completion.py) — `is_done()` |
 | 14 | A prompt is not a gate | `python demo.py` | [`guards.py`](guards.py) — `guarded_call()` |
 
-*Episodes 9 and 13 are arguments rather than patterns — no code artifact, by design.*
+*Episodes 9, 10 and 13 carry no code artifact, by design: 9 and 13 are arguments, 10 is about
+the recording setup rather than the agent.*
 
 ---
 
@@ -39,10 +40,11 @@ python demo.py --night  # the 3am rate-limit / clean-resume trace
 ```sh
 python -c "from guards import selftest_guard; print(selftest_guard(lambda a: 'EXECUTED'))"
 ```
-Run the equivalent against your own guard. If it returns without raising, your guard is failing
-open and has been telling you it works. `guards.evaluate()` treats a **missing** verdict as a
-failed one — the alternative makes "never evaluated" and "approved" the same value, which
-silently makes every fail-closed branch behind it unreachable.
+It prints `True` — meaning the guard **refused** an action that carried no verdict, which is the
+only acceptable answer. Point it at your own guard instead: if it raises `AssertionError`, yours
+is failing **open** and has been telling you it works. `guards.evaluate()` treats a **missing**
+verdict as a failed one — the alternative makes "never evaluated" and "approved" the same value,
+which silently makes every fail-closed branch behind it unreachable.
 
 **Does your agent check its own homework?**
 ```sh
